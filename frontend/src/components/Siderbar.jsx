@@ -2,13 +2,15 @@ import React, { useState, useRef, useEffect } from 'react'
 import {sidebarStyles,cn} from '../assets/dummyStyles'
 import {AnimatePresence, motion} from 'framer-motion'
 import {useLocation,useNavigate, Link} from 'react-router-dom';
-import { HelpCircle, LogOut, Home, ArrowUp, ArrowDown, User, X, Menu } from 'lucide-react';
+import { HelpCircle, LogOut, Home, ArrowUp, ArrowDown, User, X, Menu, Brain, MessageSquare } from 'lucide-react';
 
 
 const MENU_ITEMS = [
   { text: "Dashboard", path: "/", icon: <Home size={20} /> },
   { text: "Income", path: "/income", icon: <ArrowUp size={20} /> },
   { text: "Expenses", path: "/expense", icon: <ArrowDown size={20} /> },
+  { text: "AI Controller", path: "/ai-controller", icon: <Brain size={20} /> },
+  { text: "AI Chat", path: "/ai-chat", icon: <MessageSquare size={20} /> },
   { text: "Profile", path: "/profile", icon: <User size={20} /> },
 ];
 

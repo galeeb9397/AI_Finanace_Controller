@@ -84,7 +84,7 @@ async function runDynamicFlowTest() {
   // 7. Delete the Transport expense
   const expListRes = await fetch(`${BASE_URL}/expense/get`, { headers: auth });
   const expListData = await expListRes.json();
-  const expList = expListData.data || expListData;
+  const expList = expListData.expense || expListData.data || expListData;
   const transport = Array.isArray(expList) ? expList.find(e => e.description === 'Transport') : null;
   
   if (transport) {

@@ -58,6 +58,35 @@ const AddTransactionModal = ({
                   ...prev,description:e.target.value,
                 }))
               }
+              onBlur={async () => {
+                if (!newTransaction.description || !newTransaction.description.trim()) return;
+                try {
+                  const token = localStorage.getItem("token") || sessionStorage.getItem("token");
+                  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+                  const API_BASE = `${import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000" : "https://expense-tracker-online-k6kc.onrender.com")}/api`;
+                  
+                  const res = await fetch(`${API_BASE}/ai/categorize`, {
+                    method: 'POST',
+                    headers: {
+                      ...headers,
+                      'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                      description: newTransaction.description,
+                      type: newTransaction.type || 'expense'
+                    })
+                  });
+                  const data = await res.json();
+                  if (data && data.category) {
+                    setNewTransaction(prev => ({
+                      ...prev,
+                      category: data.category
+                    }));
+                  }
+                } catch (err) {
+                  console.warn("Failed to auto-categorize:", err);
+                }
+              }}
               className={modalStyles.input(colorClass.ring)}
               placeholder={
                 type==="both"?

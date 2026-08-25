@@ -8,6 +8,8 @@ import Signup from "./components/Signup"
 import Income from "./pages/income"
 import Expense from "./pages/Expense"
 import Profile from "./pages/Profile"
+import AIController from "./pages/AIController"
+import AIChat from "./pages/AIChat"
 
 
 const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000" : "https://expense-tracker-online-k6kc.onrender.com");
@@ -260,6 +262,8 @@ const handleSignup = (userData, remember = false, tokenFromApi = null) => {
         onLogout={handleLogout} />
       }
       />
+      <Route path="/ai-controller" element={<AIController />} />
+      <Route path="/ai-chat" element={<AIChat />} />
 
       </Route>
       <Route path="*" element={< Navigate to={user?"/":"/login"}replace/>} />
